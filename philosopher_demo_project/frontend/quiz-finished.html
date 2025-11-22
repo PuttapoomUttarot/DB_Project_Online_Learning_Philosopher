@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Finished Quiz Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec13a4",
+            "background-light": "#f8f6f7",
+            "background-dark": "#22101c",
+            "success": "#28A745",
+            "error": "#DC3545",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<script defer src="js/app.js"></script>
+<script defer src="js/quiz-finished.js"></script>
+</head>
+<body class="font-display">
+<div class="relative flex min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
+<div data-global-header data-active="courses"></div>
+
+<main class="flex-1 py-10 px-4">
+<div class="flex flex-wrap justify-between gap-4 p-4">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-black dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Finished Quiz</p>
+<p id="quiz-score" class="text-black/60 dark:text-white/60 text-lg font-normal leading-normal">Your Score: 0/1</p>
+</div>
+</div>
+<div id="quiz-review-list" class="mt-8 space-y-8">
+<!-- Question Card will be rendered here -->
+</div>
+<div class="mt-12 flex justify-center">
+<button id="quiz-finished-back" class="flex w-full max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 px-6 hover:bg-primary/90 active:bg-primary/80 transition-colors">
+                Back to Course Detail
+              </button>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>

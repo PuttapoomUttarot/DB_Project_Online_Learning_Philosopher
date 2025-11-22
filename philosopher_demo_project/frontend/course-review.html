@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Review Course - Philosopher</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#13ec6a",
+            "background-light": "#f6f8f7",
+            "background-dark": "#102217",
+          },
+          fontFamily: {
+            display: ["Lexend", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+  <div class="layout-container flex h-full grow flex-col">
+    <div class="px-4 md:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+      <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+        <!-- TopNavBar -->
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-neutral-200/80 dark:border-neutral-700/80 px-4 sm:px-10 py-3">
+          <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 text-neutral-800 dark:text-neutral-100">
+              <div class="size-6 text-primary">
+                <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6_535)">
+                    <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill-rule="evenodd"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_6_535"><rect fill="white" height="48" width="48"></rect></clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <h2 class="text-neutral-800 dark:text-neutral-100 text-lg font-bold leading-tight tracking-[-0.015em]">Philosopher</h2>
+            </div>
+            <div class="hidden md:flex items-center gap-9">
+              <a class="text-neutral-800 dark:text-neutral-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal" href="explore.html">Courses</a>
+              <a class="text-neutral-800 dark:text-neutral-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal" href="dashboard.html">My Courses</a>
+              <a class="text-neutral-800 dark:text-neutral-300 hover:text-primary dark:hover:text-primary text-sm font-medium leading-normal" href="profile.html">Profile</a>
+            </div>
+          </div>
+          <div class="flex flex-1 justify-end gap-4 sm:gap-8">
+            <label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                <div class="text-neutral-500 dark:text-neutral-400 flex bg-neutral-100 dark:bg-neutral-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+                  <span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+                </div>
+                <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-neutral-800 dark:text-neutral-200 focus:outline-0 focus:ring-0 border-none bg-neutral-100 dark:bg-neutral-800 focus:border-none h-full placeholder:text-neutral-500 dark:placeholder:text-neutral-400 px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search" disabled />
+              </div>
+            </label>
+            <button id="review-logout" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+              <span class="material-symbols-outlined">logout</span>
+            </button>
+          </div>
+        </header>
+        <main class="flex flex-col items-center py-10 sm:py-16 px-4">
+          <!-- PageHeading -->
+          <div class="flex w-full flex-wrap justify-center gap-3 p-4 mb-8 text-center">
+            <div class="flex w-full max-w-2xl flex-col gap-3">
+              <p class="text-neutral-800 dark:text-neutral-100 text-3xl sm:text-4xl font-black leading-tight tracking-[-0.033em]">Share Your Feedback</p>
+              <p class="text-neutral-600 dark:text-neutral-400 text-base font-normal leading-normal" id="course-name-caption">Your feedback helps us improve for everyone.</p>
+            </div>
+          </div>
+          <div class="w-full max-w-2xl space-y-6">
+            <div id="review-form-wrapper" class="border border-neutral-200 dark:border-neutral-700 rounded-xl p-6 bg-white dark:bg-neutral-900 shadow-sm">
+              <form id="review-form" class="space-y-6">
+                <div>
+                  <label class="flex flex-col">
+                    <p class="text-neutral-800 dark:text-neutral-200 text-base font-medium leading-normal pb-2">Rating</p>
+                    <div class="flex items-center gap-3">
+                      <select id="rating-input" class="form-select rounded-lg border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 focus:ring-primary/50 focus:border-primary">
+                        <option value="5">5 - Excellent</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="3">3 - Good</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="1">1 - Poor</option>
+                      </select>
+                    </div>
+                  </label>
+                </div>
+                <div class="flex w-full flex-wrap items-end gap-4 py-3">
+                  <label class="flex flex-col min-w-40 flex-1">
+                    <p class="text-neutral-800 dark:text-neutral-200 text-base font-medium leading-normal pb-2">Your Review</p>
+                    <textarea id="comment-input" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-neutral-800 dark:text-neutral-100 focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 focus:border-primary/80 min-h-48 placeholder:text-neutral-500 dark:placeholder:text-neutral-500 p-[15px] text-base font-normal leading-normal" placeholder="Write your experience..."></textarea>
+                  </label>
+                </div>
+                <div class="flex px-4 py-3">
+                  <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-primary text-neutral-900 text-base font-bold leading-normal tracking-[0.015em] hover:brightness-90 transition-all duration-200">
+                    <span class="truncate">Submit Review</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+            <div class="border border-neutral-200 dark:border-neutral-700 rounded-xl p-6 bg-white dark:bg-neutral-900 shadow-sm">
+              <h3 class="text-lg font-bold text-neutral-800 dark:text-neutral-100 mb-4">Latest Reviews</h3>
+              <div id="reviews-list" class="space-y-4">
+                <p class="text-sm text-neutral-500 dark:text-neutral-400">No reviews yet. Be the first to share your thoughts!</p>
+              </div>
+            </div>
+            <div id="review-status" class="hidden text-center text-sm text-primary font-semibold"></div>
+            <div class="flex justify-center mt-4">
+              <button id="back-to-course" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-neutral-300 dark:border-neutral-700 text-sm font-semibold text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back to Course Detail
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/course-review.js"></script>
+</body>
+</html>

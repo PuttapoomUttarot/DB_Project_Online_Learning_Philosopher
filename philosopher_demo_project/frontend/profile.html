@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>User Profile - Philosopher</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec6a",
+            "background-light": "#f6f8f7",
+            "background-dark": "#102217",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#111814] dark:text-white">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+  <div class="layout-container flex h-full grow flex-col">
+    <!-- TopNavBar -->
+    <div class="px-4 sm:px-10 lg:px-20 xl:px-40 flex justify-center bg-white dark:bg-[#182c21] border-b border-[#f0f4f2] dark:border-[#203c2b]">
+      <div class="flex flex-col max-w-[960px] flex-1">
+        <header class="flex items-center justify-between whitespace-nowrap px-4 sm:px-10 py-3">
+          <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 text-[#111814] dark:text-white">
+              <div class="size-6 text-primary">
+                <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6_535)">
+                    <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill-rule="evenodd"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_6_535"><rect fill="white" height="48" width="48"></rect></clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Philosopher</h2>
+            </div>
+            <div class="hidden md:flex items-center gap-9">
+              <a class="text-sm font-medium leading-normal text-[#111814] dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="explore.html">Courses</a>
+              <a class="text-sm font-medium leading-normal text-[#111814] dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-colors" href="dashboard.html">Dashboard</a>
+              <a class="text-sm font-medium leading-normal text-primary border-b border-primary pb-1" href="profile.html">Profile</a>
+            </div>
+          </div>
+          <div class="flex flex-1 justify-end gap-4 sm:gap-8 items-center">
+            <label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                <div class="text-[#618971] dark:text-gray-400 flex bg-[#f0f4f2] dark:bg-[#203c2b] items-center justify-center pl-4 rounded-l-lg border-r-0">
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111814] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#f0f4f2] dark:bg-[#203c2b] focus:border-none h-full placeholder:text-[#618971] dark:placeholder:text-gray-400 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+              </div>
+            </label>
+            <button id="profile-logout" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-pink-400 text-background-dark text-sm font-bold leading-normal tracking-[0.015em]">
+              <span class="truncate">Log Out</span>
+            </button>
+          </div>
+        </header>
+      </div>
+    </div>
+    <div class="px-4 sm:px-10 lg:px-20 xl:px-40 flex flex-1 justify-center py-5">
+      <div class="layout-content-container flex flex-col max-w-[960px] flex-1 w-full">
+        <!-- Profile Header -->
+        <div class="flex p-4 @container bg-white dark:bg-[#182c21] rounded-xl border border-[#f0f4f2] dark:border-[#203c2b] shadow-sm">
+          <div class="flex w-full flex-col gap-4 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
+            <div class="flex gap-4 items-center">
+              <div id="profile-picture" class="bg-center bg-no-repeat aspect-square bg-cover rounded-full min-h-24 w-24 sm:min-h-32 sm:w-32" data-alt="User profile picture"></div>
+              <div class="flex flex-col justify-center">
+                <p id="profile-name" class="text-[22px] font-bold leading-tight tracking-[-0.015em] text-[#111814] dark:text-white">-</p>
+                <p id="profile-email" class="text-base font-normal leading-normal text-[#618971] dark:text-gray-400">-</p>
+                <p id="profile-role" class="text-sm font-semibold text-primary mt-1"></p>
+                <p id="profile-joined" class="text-xs text-[#618971] dark:text-gray-400 mt-1"></p>
+              </div>
+            </div>
+            <button id="profile-picture-btn" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#f0f4f2] dark:bg-[#203c2b] text-[#111814] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] w-full max-w-[280px] @[480px]:w-auto hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+              <span class="truncate">Update picture URL</span>
+            </button>
+          </div>
+        </div>
+        <!-- Tabs -->
+        <div class="mt-8">
+          <div class="pb-3">
+            <div class="flex border-b border-[#dbe6df] dark:border-[#2a4d38] px-4 gap-8">
+              <span class="flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4">
+                <p class="text-sm font-bold leading-normal tracking-[0.015em]">Profile</p>
+              </span>
+              <span class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#618971] dark:text-gray-400 pb-[13px] pt-4">
+                <p class="text-sm font-bold leading-normal tracking-[0.015em] opacity-60">Account Settings (coming soon)</p>
+              </span>
+              <span class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#618971] dark:text-gray-400 pb-[13px] pt-4">
+                <p class="text-sm font-bold leading-normal tracking-[0.015em] opacity-60">Notifications (coming soon)</p>
+              </span>
+            </div>
+          </div>
+        </div>
+        <!-- Profile Form Content -->
+        <main class="mt-6 p-4 sm:p-8 bg-white dark:bg-[#182c21] rounded-xl border border-[#f0f4f2] dark:border-[#203c2b] shadow-sm">
+          <form id="profile-form" class="flex flex-col gap-8">
+            <input type="hidden" name="profile_picture" id="profile-picture-input" />
+            <div class="flex flex-col sm:flex-row gap-6">
+              <div class="flex max-w-full sm:max-w-[480px] flex-wrap items-end gap-4 px-0 py-3 flex-1">
+                <label class="flex flex-col min-w-40 flex-1">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#111814] dark:text-gray-300">Full Name</p>
+                  <input id="full-name-input" name="full_name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111814] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#dbe6df] dark:border-[#2a4d38] bg-white dark:bg-background-dark h-14 placeholder:text-[#618971] dark:placeholder:text-gray-500 p-[15px] text-base font-normal leading-normal" value=""/>
+                </label>
+              </div>
+              <div class="flex max-w-full sm:max-w-[480px] flex-wrap items-end gap-4 px-0 py-3 flex-1">
+                <label class="flex flex-col min-w-40 flex-1">
+                  <p class="text-base font-medium leading-normal pb-2 text-[#111814] dark:text-gray-300">Email Address</p>
+                  <input id="email-input" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#618971] dark:text-gray-400 focus:outline-0 focus:ring-0 border border-[#dbe6df] dark:border-[#2a4d38] bg-[#f6f8f7] dark:bg-[#102217] h-14 placeholder:text-[#618971] p-[15px] text-base font-normal leading-normal cursor-not-allowed" disabled value=""/>
+                </label>
+              </div>
+            </div>
+            <div class="flex max-w-full flex-wrap items-end gap-4 px-0 py-3">
+              <label class="flex flex-col min-w-40 flex-1">
+                <p class="text-base font-medium leading-normal pb-2 text-[#111814] dark:text-gray-300">Public Headline / Bio</p>
+                <textarea id="status-input" name="status" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111814] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#dbe6df] dark:border-[#2a4d38] bg-white dark:bg-background-dark min-h-36 placeholder:text-[#618971] dark:placeholder:text-gray-500 p-[15px] text-base font-normal leading-normal"></textarea>
+                <span class="text-xs text-[#618971] dark:text-gray-500 mt-1">* Uses the legacy Status field from the database.</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-4 px-0 pt-4 border-t border-[#dbe6df] dark:border-[#2a4d38]">
+              <p class="text-base font-medium text-[#111814] dark:text-gray-300">Social Links</p>
+              <p class="text-sm text-[#618971] dark:text-gray-400">Feature not available with the current database.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-6 opacity-50 pointer-events-none">
+              <div class="flex max-w-full sm:max-w-[480px] flex-wrap items-end gap-4 px-0 py-3 flex-1">
+                <label class="flex flex-col min-w-40 flex-1">
+                  <div class="flex w-full flex-1 items-stretch rounded-lg h-14 border border-[#dbe6df] dark:border-[#2a4d38]">
+                    <div class="text-[#618971] dark:text-gray-400 flex bg-[#f0f4f2] dark:bg-[#203c2b] items-center justify-center px-4 rounded-l-lg border-r border-[#dbe6df] dark:border-[#2a4d38]">
+                      <span class="material-symbols-outlined">link</span>
+                    </div>
+                    <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-[#111814] dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-background-dark h-full placeholder:text-[#618971] dark:placeholder:text-gray-500 px-4 rounded-r-lg text-base font-normal leading-normal" placeholder="linkedin.com/in/..." disabled />
+                  </div>
+                </label>
+              </div>
+              <div class="flex max-w-full sm:max-w-[480px] flex-wrap items-end gap-4 px-0 py-3 flex-1">
+                <label class="flex flex-col min-w-40 flex-1">
+                  <div class="flex w-full flex-1 items-stretch rounded-lg h-14 border border-[#dbe6df] dark:border-[#2a4d38]">
+                    <div class="text-[#618971] dark:text-gray-400 flex bg-[#f0f4f2] dark:bg-[#203c2b] items-center justify-center px-4 rounded-l-lg border-r border-[#dbe6df] dark:border-[#2a4d38]">
+                      <span class="material-symbols-outlined">language</span>
+                    </div>
+                    <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-[#111814] dark:text-white focus:outline-0 focus:ring-0 border-none bg-white dark:bg-background-dark h-full placeholder:text-[#618971] dark:placeholder:text-gray-500 px-4 rounded-r-lg text-base font-normal leading-normal" placeholder="your-website.com" disabled />
+                  </div>
+                </label>
+              </div>
+            </div>
+            <!-- Actions -->
+            <div class="flex justify-end gap-4 mt-4 pt-6 border-t border-[#dbe6df] dark:border-[#2a4d38]">
+              <button type="button" id="profile-cancel" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[#f0f4f2] dark:bg-[#203c2b] text-[#111814] dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <span class="truncate">Reset</span>
+              </button>
+              <button type="submit" class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+                <span class="truncate">Save Changes</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-2 mt-6 pt-6 border-t border-dashed border-[#dbe6df] dark:border-[#2a4d38]">
+              <p class="text-sm text-[#c42f2f] dark:text-red-400 font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-base">warning</span>
+                Deleting your account removes all enrollments, grades, and submissions permanently.
+              </p>
+              <button type="button" id="profile-delete" class="flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300 px-5 py-3 text-sm font-bold tracking-[0.015em] hover:bg-red-100 dark:hover:bg-red-500/20 transition-colors">
+                <span class="material-symbols-outlined text-base">delete_forever</span>
+                Delete Account
+              </button>
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/profile.js"></script>
+</body>
+</html>

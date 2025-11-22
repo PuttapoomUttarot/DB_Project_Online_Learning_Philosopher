@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Philosopher - Explore Courses</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style type="text/tailwindcss">
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#13ec6a",
+            "background-light": "#f6f8f7",
+            "background-dark": "#102217",
+            "pink": "#f472b6"
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+  <div class="layout-container flex h-full grow flex-col">
+    <div class="px-4 sm:px-8 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+      <div class="layout-content-container flex flex-col max-w-[960px] flex-1 w-full">
+        <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-4 sm:px-10 py-3">
+          <div class="flex items-center gap-8">
+            <div class="flex items-center gap-4 text-[#111814] dark:text-white">
+              <div class="size-6 text-primary">
+                <svg fill="currentColor" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6_535)">
+                    <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill-rule="evenodd"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_6_535"><rect fill="white" height="48" width="48"></rect></clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Philosopher</h2>
+            </div>
+            <nav class="hidden md:flex items-center gap-9">
+              <a class="text-sm font-medium leading-normal text-gray-800 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="explore.html">Courses</a>
+              <a class="text-sm font-medium leading-normal text-gray-800 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="dashboard.html">Dashboard</a>
+              <a class="text-sm font-medium leading-normal text-gray-800 dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="profile.html">Profile</a>
+            </nav>
+          </div>
+          <div class="flex flex-1 justify-end items-center gap-4 sm:gap-8">
+            <label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+              <div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+                <div class="text-[#618971] dark:text-gray-400 flex bg-gray-100 dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111814] dark:text-white focus:outline-0 focus:ring-0 border-none bg-gray-100 dark:bg-gray-800 focus:border-none h-full placeholder:text-[#618971] dark:placeholder:text-gray-400 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+              </div>
+            </label>
+            <button id="login-btn" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-background-dark text-sm font-bold leading-normal tracking-[0.015em]">
+              <span class="truncate">Log In</span>
+            </button>
+            <button id="logout-btn" class="hidden min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-pink-400 text-background-dark text-sm font-bold leading-normal tracking-[0.015em]">
+              <span class="truncate">Log Out</span>
+            </button>
+            <button id="profile-link" class="hidden bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-transparent hover:border-primary focus-visible:outline focus-visible:outline-primary transition-all" aria-label="Profile"></button>
+          </div>
+        </header>
+
+        <main>
+          <div class="flex flex-wrap justify-between gap-3 p-4 mt-8">
+            <div class="flex min-w-72 flex-col gap-3">
+              <p class="text-[#111814] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Explore Our Courses</p>
+              <p class="text-[#618971] dark:text-gray-400 text-base font-normal leading-normal">Find your path to wisdom with our curated selection of philosophy courses.</p>
+            </div>
+          </div>
+          <div class="flex gap-3 p-3 overflow-x-auto">
+            <button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 pl-4 pr-2 hover:bg-gray-200 dark:hover:bg-gray-700">
+              <p class="text-[#111814] dark:text-gray-200 text-sm font-medium leading-normal">Category</p>
+              <span class="material-symbols-outlined text-[#111814] dark:text-gray-200">expand_more</span>
+            </button>
+            <button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 pl-4 pr-2 hover:bg-gray-200 dark:hover:bg-gray-700">
+              <p class="text-[#111814] dark:text-gray-200 text-sm font-medium leading-normal">Level</p>
+              <span class="material-symbols-outlined text-[#111814] dark:text-gray-200">expand_more</span>
+            </button>
+            <button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 pl-4 pr-2 hover:bg-gray-200 dark:hover:bg-gray-700">
+              <p class="text-[#111814] dark:text-gray-200 text-sm font-medium leading-normal">Instructor</p>
+              <span class="material-symbols-outlined text-[#111814] dark:text-gray-200">expand_more</span>
+            </button>
+            <button class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-gray-100 dark:bg-gray-800 pl-4 pr-2 hover:bg-gray-200 dark:hover:bg-gray-700">
+              <p class="text-[#111814] dark:text-gray-200 text-sm font-medium leading-normal">Rating</p>
+              <span class="material-symbols-outlined text-[#111814] dark:text-gray-200">expand_more</span>
+            </button>
+          </div>
+          <div id="courses-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+            <!-- Courses will be loaded here by JS -->
+          </div>
+          <div class="flex items-center justify-center p-4 mt-8">
+            <a class="flex size-10 items-center justify-center text-[#111814] dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </a>
+            <a class="text-sm font-bold leading-normal tracking-[0.015em] flex size-10 items-center justify-center text-[#111814] rounded-full bg-gray-100 dark:bg-gray-800 dark:text-white" href="#">1</a>
+            <a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-[#111814] dark:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800" href="#">2</a>
+            <a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-[#111814] dark:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800" href="#">3</a>
+            <span class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-[#111814] dark:text-gray-300 rounded-full">...</span>
+            <a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-[#111814] dark:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800" href="#">8</a>
+            <a class="flex size-10 items-center justify-center text-[#111814] dark:text-gray-300 hover:text-primary dark:hover:text-primary" href="#">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </a>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/explore.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quiz Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#ec13a4",
+              "background-light": "#f8f6f7",
+              "background-dark": "#22101c",
+            },
+            fontFamily: {
+              "display": ["Lexend", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</script>
+<script defer src="js/app.js"></script>
+  <script defer src="js/quiz.js"></script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#22101c] dark:text-[#f8f6f7]">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 sm:px-8 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
+<!-- Top Navigation Bar -->
+<div data-global-header data-active="courses"></div>
+
+<main class="flex-grow p-4 sm:p-6 md:p-10">
+<div id="quiz-form-container" class="flex flex-col gap-8">
+<div class="bg-white dark:bg-background-dark dark:border dark:border-white/10 rounded-xl shadow-sm">
+<!-- Progress Bar -->
+<div class="flex flex-col gap-3 p-4 sm:p-6 border-b border-primary/20">
+<div class="flex gap-6 justify-between">
+<p id="quiz-progress" class="text-base font-medium leading-normal">Question 1 of 10</p>
+<p id="quiz-timer" class="text-base font-semibold text-primary">15:00</p>
+</div>
+<div class="rounded-full bg-primary/20">
+<div id="quiz-progress-bar" class="h-2 rounded-full bg-primary" style="width: 10%;"></div>
+</div>
+</div>
+<div class="p-4 sm:p-6">
+<!-- Headline Text -->
+<h1 id="quiz-question" class="text-[28px] md:text-[32px] font-bold leading-tight tracking-tight pb-6">Loading...</h1>
+<!-- Radio List (Answer Options) -->
+<fieldset id="quiz-options" class="flex flex-col gap-3">
+<!-- Options will be rendered here -->
+</fieldset>
+</div>
+</div>
+<!-- Action Button -->
+<div class="flex justify-end">
+<button id="quiz-submit" class="flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-5 py-3 text-base font-medium leading-6 text-white transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50">
+                                SUBMIT
+                            </button>
+</div>
+</div>
+
+<div id="quiz-result-container" class="hidden bg-white dark:bg-background-dark dark:border dark:border-white/10 rounded-xl shadow-sm p-6 space-y-4">
+<p class="text-3xl font-bold leading-tight tracking-tight">ผลคะแนนของคุณ</p>
+<p id="quiz-result-score" class="text-xl font-semibold text-primary">คะแนนของคุณคือ 0 / 0</p>
+<p id="quiz-result-message" class="text-base text-black/70 dark:text-white/70">ระบบจะบันทึกคะแนนและคุณสามารถกลับไปที่คอร์สหรือดูเฉลยได้จากปุ่มด้านล่าง</p>
+<div class="flex flex-col gap-3 sm:flex-row">
+<button id="quiz-result-review" class="flex flex-1 items-center justify-center gap-2 rounded-lg border border-primary px-5 py-3 text-base font-medium text-primary hover:bg-primary/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" type="button" disabled>View Quiz Review</button>
+<button id="quiz-result-back" class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-base font-medium text-white hover:bg-primary/90 transition-colors" type="button">Back to Course</button>
+</div>
+</div>
+</main>
+</div>
+</div>
+</div>
+</div>
+</body></html>

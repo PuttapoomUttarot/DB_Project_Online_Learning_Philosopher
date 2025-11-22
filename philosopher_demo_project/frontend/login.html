@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Philosopher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ec13a4",
+            "background-light": "#f8f6f7",
+            "background-dark": "#22101c",
+          },
+          fontFamily: {
+            display: ["Lexend", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-display">
+  <div class="relative flex min-h-screen w-full flex-col items-center justify-center bg-background-light dark:bg-background-dark p-4" style="background-image: linear-gradient(to top right, #f8f6f7, #f3eef2);">
+    <div class="dark:hidden absolute top-0 left-0 w-full h-full" style="background-image: linear-gradient(to top right, #f8f6f7, #f3eef2);"></div>
+    <div class="hidden dark:block absolute top-0 left-0 w-full h-full" style="background-image: linear-gradient(to top right, #22101c, #2a1423);"></div>
+    <div class="relative w-full max-w-md rounded-xl bg-white/70 dark:bg-black/30 backdrop-blur-lg shadow-2xl shadow-primary/10 dark:shadow-primary/20">
+      <div class="flex flex-col p-8 md:p-12">
+        <div class="flex flex-col items-center">
+          <div class="p-2 mb-4 bg-primary/20 rounded-full">
+            <span class="material-symbols-outlined text-primary text-4xl">school</span>
+          </div>
+          <h1 class="text-[#181116] dark:text-white tracking-light text-3xl font-bold leading-tight text-center">Welcome Back</h1>
+          <p class="text-[#89617c] dark:text-gray-300 text-base font-normal leading-normal text-center mt-2">Log in to access your account.</p>
+        </div>
+        <form id="login-form" class="flex flex-col gap-4 mt-8">
+          <div class="flex flex-col">
+            <label class="text-[#181116] dark:text-gray-200 text-base font-medium leading-normal pb-2" for="gmail">Gmail</label>
+            <div class="relative flex w-full items-center">
+              <input class="form-input flex w-full flex-1 resize-none overflow-hidden rounded-lg text-[#181116] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#e6dbe2] dark:border-gray-700 bg-white/50 dark:bg-white/5 h-14 placeholder:text-[#89617c] dark:placeholder:text-gray-500 p-3.5 pl-12 text-base font-normal leading-normal" id="gmail" placeholder="Enter your Gmail address" type="email" required />
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-[#89617c] dark:text-gray-400">mail</span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <label class="text-[#181116] dark:text-gray-200 text-base font-medium leading-normal pb-2" for="password">Password</label>
+            <div class="relative flex w-full items-center">
+              <input class="form-input flex w-full flex-1 resize-none overflow-hidden rounded-lg text-[#181116] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#e6dbe2] dark:border-gray-700 bg-white/50 dark:bg-white/5 h-14 placeholder:text-[#89617c] dark:placeholder:text-gray-500 p-3.5 pl-12 text-base font-normal leading-normal" id="password" placeholder="Enter your password" type="password" required />
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-[#89617c] dark:text-gray-400">lock</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <a class="text-[#89617c] dark:text-gray-300 text-sm font-normal leading-normal underline hover:text-primary dark:hover:text-primary/80 transition-colors" href="#">Forget Password?</a>
+          </div>
+          <button class="flex items-center justify-center w-full h-14 px-6 mt-4 bg-primary text-white rounded-lg text-lg font-bold leading-normal tracking-wide shadow-lg shadow-primary/30 hover:bg-opacity-90 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:focus:ring-offset-background-dark" type="submit">
+            Log in
+          </button>
+        </form>
+        <div class="mt-8 text-center flex flex-col gap-2">
+          <p class="text-[#89617c] dark:text-gray-300 text-sm font-normal">
+            Don't have an account? <a class="font-bold text-primary hover:underline" href="register.html">Register Now</a>
+          </p>
+          <a class="text-primary font-bold hover:underline text-sm" href="explore.html">Explore Courses</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/login.js"></script>
+</body>
+</html>

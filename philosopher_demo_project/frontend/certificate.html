@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Certificate</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ec13a4",
+            accent: "#9b5cf0",
+            border: "#f1e4ff",
+          },
+          fontFamily: {
+            display: ["Lexend", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-gradient-to-br from-[#fef6fd] to-[#f5f4ff] font-display text-[#2d1f33] min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <header class="flex items-center justify-between mb-8">
+      <div>
+        <p class="text-sm text-gray-500">Philosopher Academy</p>
+        <h1 class="text-2xl font-bold">Course Certificate</h1>
+      </div>
+      <a href="dashboard.html" class="text-primary text-sm font-semibold hover:underline flex items-center gap-1">
+        <span class="material-symbols-outlined text-base">arrow_back</span>
+        Back to dashboard
+      </a>
+    </header>
+
+    <section class="grid lg:grid-cols-[2fr_1fr] gap-6">
+      <div id="certificate-wrapper" class="relative bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-2xl border-8 border-white dark:border-slate-800">
+        <div class="absolute inset-4 border border-dashed border-[#f4d6ff] rounded-2xl pointer-events-none"></div>
+        <div id="certificate-card" class="relative text-center space-y-6">
+          <div>
+            <p class="tracking-[0.5em] text-xs text-gray-500 uppercase">Philosopher</p>
+            <h2 class="text-4xl md:text-5xl font-black text-primary">Certificate of Completion</h2>
+            <p class="text-sm text-gray-500 mt-1">This certificate is proudly presented to</p>
+          </div>
+          <div>
+            <p id="certificate-student" class="text-3xl md:text-4xl font-semibold text-[#2d1f33]">Student Name</p>
+            <p class="text-sm text-gray-500 uppercase tracking-widest mt-1">for the successful completion of</p>
+            <p id="certificate-course" class="text-2xl font-semibold mt-2 text-accent">Course Name</p>
+          </div>
+          <p class="text-base text-gray-600 leading-relaxed max-w-3xl mx-auto">
+            This certificate acknowledges the dedication and hard work required to master the skills presented in this course.
+          </p>
+          <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-left">
+            <div>
+              <p class="text-sm text-gray-500">Completion Date</p>
+              <p id="certificate-date" class="text-lg font-semibold text-[#2d1f33]">--</p>
+            </div>
+            <div class="flex flex-col gap-2 items-center">
+              <img id="signature-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=60" alt="Signature" class="h-16 object-contain" />
+              <p id="instructor-name" class="text-sm font-semibold text-[#2d1f33]">Instructor Name</p>
+              <p class="text-xs text-gray-500 uppercase tracking-widest">Instructor</p>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <img id="certificate-qr" src="" alt="QR code" class="w-24 h-24 object-contain border border-dashed border-gray-200 rounded-xl p-2" />
+              <p class="text-xs text-gray-400 text-center leading-tight">Scan to verify certificate</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-md space-y-4">
+          <h3 class="text-lg font-semibold">Certificate Status</h3>
+          <p id="certificate-state" class="text-sm text-gray-600">Checking your eligibility...</p>
+          <button id="download-btn" class="hidden mt-4 w-full flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-base font-semibold text-white shadow-lg hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-xl">download</span>
+            Download Certificate (PDF)
+          </button>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-md space-y-2 text-sm text-gray-600">
+          <p class="font-semibold text-base text-[#2d1f33]">How it works</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>Complete the entire course and final quiz.</li>
+            <li>Your instructor will mark the course as completed.</li>
+            <li>The certificate becomes available immediately.</li>
+            <li>Use the download button to receive a PDF copy.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/certificate.js"></script>
+</body>
+</html>

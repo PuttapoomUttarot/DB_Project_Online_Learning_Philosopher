@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Assignment Review - Philosopher</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3B82F6",
+              "background-light": "#F9FAFB",
+              "text-light": "#111814",
+              "text-muted": "#6B7280",
+              success: "#10B981",
+              error: "#EF4444",
+            },
+            fontFamily: {
+              display: ["Lexend", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              lg: "0.75rem",
+              xl: "1rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-display bg-background-light text-text-light">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+      <div class="layout-container flex h-full grow flex-col">
+        <div class="flex flex-1 justify-center py-5 px-4 md:px-10 lg:px-20 xl:px-40">
+          <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 px-4 sm:px-10 py-3 bg-white rounded-lg shadow-sm">
+              <div class="flex items-center gap-8">
+                <div class="flex items-center gap-4 text-text-light">
+                  <div class="size-6 text-primary">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_6_535)">
+                        <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_6_535"><rect fill="white" height="48" width="48"></rect></clipPath>
+                      </defs>
+                    </svg>
+                  </div>
+                  <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Philosopher</h2>
+                </div>
+                <div class="hidden md:flex items-center gap-9">
+                  <a class="text-sm font-medium leading-normal text-text-muted hover:text-primary transition-colors" href="explore.html">Courses</a>
+                  <a class="text-sm font-medium leading-normal text-text-muted hover:text-primary transition-colors" href="dashboard.html">My Courses</a>
+                  <a class="text-sm font-medium leading-normal text-text-muted hover:text-primary transition-colors" href="profile.html">Profile</a>
+                </div>
+              </div>
+              <div class="flex flex-1 justify-end gap-4 md:gap-8 items-center">
+                <label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+                  <div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-gray-100">
+                    <div class="text-gray-500 flex items-center justify-center pl-4">
+                      <span class="material-symbols-outlined text-base">search</span>
+                    </div>
+                    <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-light focus:outline-0 focus:ring-0 border-none bg-gray-100 focus:border-none h-full placeholder:text-gray-500 pl-2 text-sm font-normal leading-normal" placeholder="Search" disabled />
+                  </div>
+                </label>
+                <button id="assignment-review-logout" class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 w-10 bg-gray-100 text-text-light gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0">
+                  <span class="material-symbols-outlined text-xl">logout</span>
+                </button>
+              </div>
+            </header>
+
+            <main class="flex flex-col gap-8 py-8">
+              <div class="flex flex-wrap justify-between gap-3 p-6 bg-white rounded-lg border border-gray-200 shadow-sm">
+                <div>
+                  <p id="assignment-review-lesson" class="uppercase tracking-[0.3em] text-primary text-xs font-semibold">Lesson</p>
+                  <h1 id="assignment-review-title" class="text-3xl font-black leading-tight tracking-[-0.033em] mt-2">Assignment Review</h1>
+                  <p id="assignment-review-date" class="text-sm text-text-muted mt-3">Submitted at --</p>
+                </div>
+                <div class="flex flex-col items-end justify-center text-right">
+                  <p class="text-sm text-text-muted">Score</p>
+                  <p id="assignment-review-score" class="text-2xl font-bold">--</p>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-white border border-gray-200 shadow-sm p-6 space-y-6">
+                <div class="flex flex-col gap-1">
+                  <p class="text-sm text-text-muted">Prompt</p>
+                  <p id="assignment-review-prompt" class="text-lg font-semibold">Loading...</p>
+                </div>
+                <div id="assignment-review-options" class="flex flex-col gap-3"></div>
+                <div id="assignment-review-answer-block" class="hidden rounded-lg border border-success/50 bg-success/10 p-4">
+                  <p class="text-sm text-success font-semibold mb-1">Your Answer</p>
+                  <p id="assignment-review-answer" class="text-base whitespace-pre-line">-</p>
+                </div>
+                <div id="assignment-review-solution-block" class="hidden rounded-lg border border-primary/40 bg-primary/10 p-4">
+                  <p class="text-sm text-primary font-semibold mb-1">Reference Insight</p>
+                  <p id="assignment-review-solution" class="text-base whitespace-pre-line">-</p>
+                </div>
+                <p id="assignment-review-status" class="text-sm font-medium"></p>
+              </div>
+
+              <div class="flex justify-center pt-4">
+                <button id="back-to-player" class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-lg transition-colors">Return to Course</button>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="js/assignment-review.js"></script>
+  </body>
+</html>

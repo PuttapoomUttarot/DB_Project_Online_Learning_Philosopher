@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philosopher - Craft Your Mind, Master Your Future</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ec13a4",
+            "background-light": "#f8f6f7",
+            "background-dark": "#22101c",
+          },
+          fontFamily: {
+            display: ["Lexend", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#333333] dark:text-gray-200">
+  <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+    <div class="flex h-full grow flex-col">
+      <div class="flex flex-1 justify-center px-4 md:px-10 lg:px-20">
+        <div class="flex w-full max-w-7xl flex-col flex-1">
+          <!-- TopNavBar -->
+          <header class="flex items-center justify-between whitespace-nowrap px-4 py-5 md:px-6">
+            <div class="flex items-center gap-4 text-[#181116] dark:text-white">
+              <div class="size-6 text-primary">
+                <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_6_535)">
+                    <path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_6_535">
+                      <rect fill="white" height="48" width="48"></rect>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </div>
+              <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">Philosopher</h2>
+            </div>
+            <nav class="hidden lg:flex flex-1 justify-center gap-9">
+              <a class="text-sm font-medium leading-normal hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="#">Home</a>
+              <a class="text-sm font-medium leading-normal hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="#">Class</a>
+              <a class="text-sm font-medium leading-normal hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="profile.html">Profile</a>
+               <a class="text-sm font-medium leading-normal hover:text-primary dark:text-gray-300 dark:hover:text-primary" href="explore.html">Explore</a>
+            </nav>
+            <div class="flex items-center gap-2">
+              <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+                <a href="login.html" class="truncate w-full h-full flex items-center justify-center">Teacher Login</a>
+              </button>
+              <button class="hidden sm:flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary/20 text-primary text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 transition-colors">
+                <a href="login.html" class="truncate w-full h-full flex items-center justify-center">Student Login</a>
+              </button>
+            </div>
+          </header>
+          <!-- HeroSection -->
+          <main class="flex-grow">
+            <div class="py-16 px-4 md:px-6 container mx-auto">
+              <div class="flex flex-col gap-12 lg:flex-row lg:items-center">
+                <div class="flex flex-col gap-6 text-center lg:text-left lg:w-1/2">
+                  <div class="flex flex-col gap-4">
+                    <h1 class="text-5xl font-black leading-tight tracking-tight text-[#181116] dark:text-white md:text-6xl">
+                      Craft Your Mind, Master Your Future.
+                    </h1>
+                    <p class="text-base font-normal leading-normal text-gray-600 dark:text-gray-400 md:text-lg">
+                      Welcome to Philosopher, the platform for building and refining knowledge. Explore courses and start your learning journey today.
+                    </p>
+                  </div>
+                  <div class="flex justify-center lg:justify-start">
+                    <button id="explore-courses" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-opacity-90 transition-colors">
+                      <span class="truncate">Explore Courses</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="flex justify-center items-center lg:w-1/2">
+                  <div class="relative w-full max-w-md lg:max-w-none aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#8A2BE2] to-[#FF69B4] rounded-full blur-3xl opacity-40 dark:opacity-30"></div>
+                    <img class="relative w-full h-full object-cover rounded-[32px]" alt="Marble statue of a philosopher deep in thought against a dramatic sky." src="assets/images/Index_img.png" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+          <!-- Footer -->
+          <footer class="flex flex-col gap-8 px-5 py-10 text-center border-t border-gray-200 dark:border-gray-800">
+            <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+              <a class="text-[#89617c] dark:text-gray-400 hover:text-primary dark:hover:text-primary text-sm font-normal leading-normal" href="#">Contact</a>
+              <a class="text-[#89617c] dark:text-gray-400 hover:text-primary dark:hover:text-primary text-sm font-normal leading-normal" href="#">Privacy Policy</a>
+              <a class="text-[#89617c] dark:text-gray-400 hover:text-primary dark:hover:text-primary text-sm font-normal leading-normal" href="#">Terms of Service</a>
+              <a class="text-primary font-bold hover:underline" href="register.html">Register</a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+              <a class="text-[#89617c] dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+                <span class="material-symbols-outlined">alternate_email</span>
+              </a>
+              <a class="text-[#89617c] dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+                <span class="material-symbols-outlined">camera_alt</span>
+              </a>
+              <a class="text-[#89617c] dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+                <span class="material-symbols-outlined">forum</span>
+              </a>
+            </div>
+            <p class="text-[#89617c] dark:text-gray-500 text-sm font-normal leading-normal">© 2024 Philosopher. All rights reserved.</p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
